@@ -1,0 +1,7 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: cascade-test-keep
+  namespace: argocd
+spec:
+  description: stands in for the other apps in the package

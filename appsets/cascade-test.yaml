@@ -4,8 +4,6 @@ metadata:
   name: cascade-test
   namespace: argocd
 spec:
-  syncPolicy:
-    applicationsSync: create-update
   generators:
   - list:
       elements:
@@ -22,6 +20,3 @@ spec:
       destination:
         name: '{{cluster}}'
         namespace: cascade-test
-      syncPolicy:
-        automated: {prune: true}
-        syncOptions: [CreateNamespace=true]

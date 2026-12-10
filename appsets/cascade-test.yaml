@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: cascade-test
+  namespace: argocd
+spec:
+  generators:
+  - list:
+      elements:
+      - cluster: kargo-quickstart
+  template:
+    metadata:
+      name: 'cascade-test-{{cluster}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/argoproj/argocd-example-apps
+        targetRevision: HEAD
+        path: guestbook
+      destination:
+        name: '{{cluster}}'
+        namespace: cascade-test
+      syncPolicy:
+        automated: {prune: true}
+        syncOptions: [CreateNamespace=true]
